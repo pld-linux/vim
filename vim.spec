@@ -31,7 +31,7 @@
 # wget ftp://ftp.vim.org/pub/editors/vim/patches/8.0/MD5SUMS -O - | tail -n1 | awk '{print $2}'
 # VCS Commits: https://github.com/vim/vim/commits/master
 
-%define		ver		9.2.1414
+%define		ver		9.2.1499
 %define		rel		1
 Summary:	Vi IMproved - a Vi clone
 Summary(de.UTF-8):	VIsual editor iMproved
@@ -52,7 +52,7 @@ License:	Charityware
 Group:		Applications/Editors/Vim
 #TODO:	https://github.com/vim/vim/archive/v%{ver}/%{name}-%{ver}.tar.gz
 Source0:	https://github.com/vim/vim/archive/v%{ver}.tar.gz
-# Source0-md5:	2e74b96cd14b7be480c3f2c830f6472c
+# Source0-md5:	a1ddf824146fe13e26a5b763e4f93507
 Source1:	http://www.mif.pg.gda.pl/homepages/ankry/man-PLD/%{name}-non-english-man-pages.tar.bz2
 # Source1-md5:	bc4d1e115ca506ad7751b9bd2b773a7f
 Source2:	http://skawina.eu.org/mikolaj/usr_doc_pl.zip
@@ -108,14 +108,14 @@ Patch40:	desktop.patch
 Patch41:	%{name}-lua.patch
 Patch42:	%{name}-hardcopy-pango-libs.patch
 Patch43:	%{name}-x11-font-fallback.patch
-URL:		http://www.vim.org/
+URL:		https://www.vim.org/
 BuildRequires:	acl-devel
 BuildRequires:	attr-devel
 BuildRequires:	autoconf >= 2.50
 # -std=gnu17
 BuildRequires:	gcc >= 6:7
-BuildRequires:	gpm-devel
 BuildRequires:	gettext-tools
+BuildRequires:	gpm-devel
 %if %{with x11} || %{with gui} || %{with x}
 BuildRequires:	xorg-lib-libICE-devel
 BuildRequires:	xorg-lib-libSM-devel
@@ -125,7 +125,6 @@ BuildRequires:	xorg-lib-libXdmcp-devel
 BuildRequires:	xorg-lib-libXpm-devel
 BuildRequires:	xorg-lib-libXt-devel
 %endif
-BuildRequires:	grep
 %if %{with gtk} || %{with heavy}
 BuildRequires:	gdk-pixbuf2-devel >= 2.31
 %if %{with gtk3}
@@ -1131,10 +1130,10 @@ install -d $RPM_BUILD_ROOT%{_datadir}/vim/vimfiles/{doc,{after/,}{compiler,ftdet
 rm -rf $RPM_BUILD_ROOT
 
 %post
-[ ! -x /usr/bin/update-desktop-database ] || %update_desktop_database
+[ ! -x %{_bindir}/update-desktop-database ] || %update_desktop_database
 
 %postun
-[ ! -x /usr/bin/update-desktop-database ] || %update_desktop_database
+[ ! -x %{_bindir}/update-desktop-database ] || %update_desktop_database
 
 %post doc
 %vim_doc_helptags
@@ -1143,17 +1142,17 @@ rm -rf $RPM_BUILD_ROOT
 %vim_doc_helptags
 
 %post -n gvim-motif
-[ ! -x /usr/bin/update-desktop-database ] || %update_desktop_database
+[ ! -x %{_bindir}/update-desktop-database ] || %update_desktop_database
 
 %postun -n gvim-motif
-[ ! -x /usr/bin/update-desktop-database ] || %update_desktop_database
+[ ! -x %{_bindir}/update-desktop-database ] || %update_desktop_database
 
 %post -n gvim-gtk
-[ ! -x /usr/bin/update-desktop-database ] || %update_desktop_database
+[ ! -x %{_bindir}/update-desktop-database ] || %update_desktop_database
 %update_icon_cache hicolor
 
 %postun -n gvim-gtk
-[ ! -x /usr/bin/update-desktop-database ] || %update_desktop_database
+[ ! -x %{_bindir}/update-desktop-database ] || %update_desktop_database
 %update_icon_cache hicolor
 
 %post -n gvim-gtk4
